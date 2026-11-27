@@ -32,11 +32,17 @@ use assertions when an unattended run needs to stop on invalid input.
   the same workflow. Factor out actual repetition or a useful abstraction.
 - For scripts that fit models with categorical predictors, set
   `options(contrasts = c("contr.sum", "contr.poly"))` near the top unless
-  the project or analysis calls for other coding. Use `emmeans` for estimated
-  means and planned comparisons rather than assuming a model coefficient is
-  the comparison you want. Use `lm()` for ordinary linear models, `afex`
-  for repeated-measures or mixed workflows where appropriate, and `ggplot2`
-  for plots. Choose the model and tools for the question.
+  the project or analysis calls for other coding.
+- Use `lm()` for ordinary linear models and `parameters()` from
+  `parameters` for readable coefficient tables with confidence intervals.
+  For Type III omnibus tests of an ordinary linear model, use
+  `Anova(m, type = 3)` from `car`. For repeated measures, use `aov_4()`
+  from `afex` for repeated-measures ANOVA or `mixed()` from `afex` when
+  the question and design call for a mixed model.
+- Use `emmeans` for marginal or conditional means and contrasts. A list
+  of formulas can return means, pairwise differences, and simple
+  contrasts from one model; report the comparisons that answer the
+  question. Use `ggplot2` for plots.
 - Use comments to explain analytical choices, units, or pitfalls. In
   teaching, explain the question and what to notice before moving on; put
   optional machinery after the runnable main path.
@@ -65,5 +71,6 @@ Document where to run it, what input it expects, and what it writes. Keep
 setup and any restricted-data preparation out of the ordinary analysis run.
 
 See the [short examples](examples.md), the
-[staged project example](project-example.md), and the
+[staged project example](project-example.md), the
+[2 × 3 repeated-measures example](factorial-example.md), and the
 [reporting route](../reporting/guidance.md).

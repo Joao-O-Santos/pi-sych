@@ -6,6 +6,8 @@ Notable user-facing changes to Pi Sych, in reverse version order.
 
 - Add runnable R and Quarto examples for a small exercise and a staged
   analysis with reusable data and results.
+- Show coefficient intervals, Type III tests, and marginal and simple
+  contrasts for a 2 × 3 repeated-measures design.
 
 ## 8.2.3
 

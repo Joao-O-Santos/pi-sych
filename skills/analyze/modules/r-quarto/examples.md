@@ -8,6 +8,7 @@ measurements for the slope, so we count missing values in those two columns
 before selecting complete cases.
 
 ```r
+library(parameters)
 library(tidyr)
 
 raw <- data.frame(
@@ -18,7 +19,7 @@ colSums(is.na(raw))
 ds <- drop_na(raw, length_mm, mass_g)
 
 m_mass <- lm(mass_g ~ length_mm, data = ds)
-summary(m_mass)
+parameters(m_mass)
 ```
 
 A plot of these observations would use `ds` if its purpose were to show the
@@ -28,7 +29,7 @@ same mussels, we would revisit the model before reporting the slope.
 
 ## A short Quarto exercise
 
-With `ggplot2` installed, save the snippet as a `.qmd` file and render it
+With `ggplot2` and `parameters` installed, save the snippet as a `.qmd` file and render it
 with Quarto. The question, plot, model, and interpretation stay together.
 
 ````markdown
@@ -43,6 +44,7 @@ before fitting a line.
 #| fig-cap: "Warming time for each run, with a fitted line."
 #| fig-alt: "Warming time increases roughly linearly with water volume."
 library(ggplot2)
+library(parameters)
 
 ds <- data.frame(
   volume_ml = c(200, 250, 300, 350, 400, 450, 500, 550),
@@ -58,13 +60,14 @@ ggplot(ds, aes(volume_ml, time_s)) +
 ```{r}
 #| label: warming-fit
 #| fig-alt: "Residuals above and below zero across the fitted range."
-m <- lm(time_s ~ volume_ml, data = ds)
+ds$volume_100ml <- ds$volume_ml / 100
+m <- lm(time_s ~ volume_100ml, data = ds)
 plot(m, which = 1)
-c(estimate = coef(m)[["volume_ml"]], confint(m)["volume_ml", ]) * 100
+parameters(m)
 ```
 
 Look for curvature or a change in the spread of the residuals. The
-estimate and 95% interval are in seconds per additional 100 mL.
+slope and its 95% interval are in seconds per additional 100 mL.
 ````
 
 For a repeatable project with a data-preparation handoff and saved results,

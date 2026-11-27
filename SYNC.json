@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "confirmedAt": "2026-11-27T10:38:05.547Z",
+  "confirmedAt": "2026-11-27T10:42:19.568Z",
   "artifacts": [
     {
       "path": "docs/code-tour.md",
@@ -22,7 +22,7 @@
     },
     {
       "path": "EVIDENCE.md",
-      "fingerprint": "sha256:72479bab684c4c7b6804158d9a9e05bba1bc572130736b5a14d15d0ce3bddd4e",
+      "fingerprint": "sha256:8596d4019f52e2b48329107c559bd945333fe6ccf5c5189feb4d2af129590f77",
       "status": "current",
       "role": "evidence",
       "authoritativeFor": [
@@ -34,8 +34,8 @@
         "skills/_methods/claim-evidence/guidance.md"
       ],
       "acknowledgement": {
-        "at": "2026-11-27T10:38:05.547Z",
-        "reason": "Reviewed the R and Quarto route and rechecked both printed examples, including the staged example with the requested sum/polynomial defaults and a planned emmeans contrast. Existing broader review flags remain open."
+        "at": "2026-11-27T10:42:19.568Z",
+        "reason": "Reviewed the coefficient, Type III, and factorial comparison examples and executed their printed code, including both repeated-measures fits. Retained unrelated review flags."
       }
     },
     {

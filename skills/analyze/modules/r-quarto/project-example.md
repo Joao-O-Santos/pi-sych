@@ -7,8 +7,8 @@ already tray means in millimetres. All data are invented. A flagged tray
 had a measurement problem and is excluded under the planned rule.
 
 Run `Rscript analysis/run.R` from the project root. Save the blocks under
-the paths shown, with `emmeans` installed. Preparation writes one
-checked dataset that a plot or report can reuse. Analysis reads it and saves
+the paths shown, with `car`, `emmeans`, and `parameters` installed.
+Preparation writes one checked dataset that a plot or report can reuse. Analysis reads it and saves
 the planned estimate. Keep the raw input separate from both outputs.
 
 `data/trays.csv`:
@@ -54,7 +54,9 @@ write.csv(ds, "results/tray-growth.csv", row.names = FALSE)
 `analysis/estimate.R`:
 
 ```r
+library(car)
 library(emmeans)
+library(parameters)
 
 options(contrasts = c("contr.sum", "contr.poly"))
 
@@ -62,6 +64,9 @@ ds <- read.csv("results/tray-growth.csv")
 ds$condition <- factor(ds$condition, levels = c("open", "shade"))
 
 m <- lm(growth_mm ~ condition, data = ds)
+print(parameters(m))
+print(Anova(m, type = 3))
+
 means <- emmeans(m, ~ condition)
 comparison <- pairs(means, reverse = TRUE)  # shade minus open
 ci <- confint(comparison)
@@ -82,6 +87,9 @@ dir.create("results", showWarnings = FALSE)
 source("analysis/prepare.R", local = new.env())
 source("analysis/estimate.R", local = new.env())
 ```
+
+The coefficient table summarizes the fit, and the Type III table tests the
+condition term. The saved result answers the planned directional comparison.
 
 The runner lists the stages in order. The separate environments let the
 analysis depend on the prepared CSV rather than objects left by preparation.
