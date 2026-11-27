@@ -30,12 +30,13 @@ use assertions when an unattended run needs to stop on invalid input.
   Use base R for a simple operation when it reads better. Prefer a few direct
   steps to wrappers, nested selection machinery, or duplicated versions of
   the same workflow. Factor out actual repetition or a useful abstraction.
-- Set contrast coding deliberately before fitting categorical models where
-  coding affects the target tests. Use sum contrasts for a Type III workflow
-  that calls for them, not as a session-wide reflex in unrelated code. Use
-  `lm()` for ordinary linear models, `afex` for repeated-measures or mixed
-  workflows where appropriate, `emmeans` for estimated means and contrasts,
-  and `ggplot2` for plots. Choose the model and tools for the question.
+- For scripts that fit models with categorical predictors, set
+  `options(contrasts = c("contr.sum", "contr.poly"))` near the top unless
+  the project or analysis calls for other coding. Use `emmeans` for estimated
+  means and planned comparisons rather than assuming a model coefficient is
+  the comparison you want. Use `lm()` for ordinary linear models, `afex`
+  for repeated-measures or mixed workflows where appropriate, and `ggplot2`
+  for plots. Choose the model and tools for the question.
 - Use comments to explain analytical choices, units, or pitfalls. In
   teaching, explain the question and what to notice before moving on; put
   optional machinery after the runnable main path.
@@ -52,5 +53,17 @@ Run the relevant project checks and render the affected Quarto target. Inspect
 the finished output as well as the source. If execution is blocked, preserve
 verified results and say which result or render remains unverified.
 
-See the [worked example](examples.md) and the
+## Size the workflow to the work
+
+For one teaching question or a small one-off analysis, keep the runnable flow
+together: load the data, show the comparison, fit the model, and inspect what
+affects interpretation. Quarto can put the question and interpretation around
+that code. Split a real project at a useful handoff: for example, prepare one
+checked dataset for reuse, then fit the planned model in a separate script. Use
+a short explicit runner if the same stages are routinely rerun together.
+Document where to run it, what input it expects, and what it writes. Keep
+setup and any restricted-data preparation out of the ordinary analysis run.
+
+See the [short examples](examples.md), the
+[staged project example](project-example.md), and the
 [reporting route](../reporting/guidance.md).

@@ -26,6 +26,50 @@ sample used to fit the line. The caption can say that one mussel was excluded
 because its mass was missing. If the data held repeated measurements of the
 same mussels, we would revisit the model before reporting the slope.
 
+## A short Quarto exercise
+
+With `ggplot2` installed, save the snippet as a `.qmd` file and render it
+with Quarto. The question, plot, model, and interpretation stay together.
+
+````markdown
+# How does warming time vary with water volume?
+
+Each row below is a separate run with the same heater and starting
+temperature. The values are invented. Look for a straight-line trend
+before fitting a line.
+
+```{r}
+#| label: fig-warming-time
+#| fig-cap: "Warming time for each run, with a fitted line."
+#| fig-alt: "Warming time increases roughly linearly with water volume."
+library(ggplot2)
+
+ds <- data.frame(
+  volume_ml = c(200, 250, 300, 350, 400, 450, 500, 550),
+  time_s = c(34, 38, 49, 52, 61, 69, 75, 84)
+)
+
+ggplot(ds, aes(volume_ml, time_s)) +
+  geom_point() +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  labs(x = "Water volume (mL)", y = "Warming time (s)")
+```
+
+```{r}
+#| label: warming-fit
+#| fig-alt: "Residuals above and below zero across the fitted range."
+m <- lm(time_s ~ volume_ml, data = ds)
+plot(m, which = 1)
+c(estimate = coef(m)[["volume_ml"]], confint(m)["volume_ml", ]) * 100
+```
+
+Look for curvature or a change in the spread of the residuals. The
+estimate and 95% interval are in seconds per additional 100 mL.
+````
+
+For a repeatable project with a data-preparation handoff and saved results,
+see the [staged script example](project-example.md).
+
 ## Check grouping before fitting
 
 In a tank experiment with several fish per tank, `count(ds, tank, treatment)`

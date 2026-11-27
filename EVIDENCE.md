@@ -1,5 +1,14 @@
 # Current verification evidence
 
+## Small R and Quarto examples
+
+- Extracted and ran the staged scripts as printed. They retained eight
+  trays, estimated shade minus open growth at −2.75 mm (95% CI
+  [−6.26, 0.76]), and rejected a duplicate tray ID. The example sets
+  sum coding for the fit and estimates the planned contrast with `emmeans`.
+- Rendered the printed Quarto exercise to HTML, including the fitted
+  line and residual plot.
+
 ## Agent guidance and preference proposals
 
 - `make verify`: 271 tests passed, including coverage gates and the

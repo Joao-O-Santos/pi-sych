@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "confirmedAt": "2026-11-26T23:16:27.356Z",
+  "confirmedAt": "2026-11-27T10:38:05.547Z",
   "artifacts": [
     {
       "path": "docs/code-tour.md",
@@ -22,7 +22,7 @@
     },
     {
       "path": "EVIDENCE.md",
-      "fingerprint": "sha256:423805b6e76943c68cf2c0408f505be939764a809515c9d1dd17eeda8a6b5956",
+      "fingerprint": "sha256:72479bab684c4c7b6804158d9a9e05bba1bc572130736b5a14d15d0ce3bddd4e",
       "status": "current",
       "role": "evidence",
       "authoritativeFor": [
@@ -34,8 +34,8 @@
         "skills/_methods/claim-evidence/guidance.md"
       ],
       "acknowledgement": {
-        "at": "2026-11-26T23:16:27.356Z",
-        "reason": "Reviewed the active digest against recorded results and verified that removed release and soak details remain retrievable at 240aaeb1. Existing broader documentation review flags remain open."
+        "at": "2026-11-27T10:38:05.547Z",
+        "reason": "Reviewed the R and Quarto route and rechecked both printed examples, including the staged example with the requested sum/polynomial defaults and a planned emmeans contrast. Existing broader review flags remain open."
       }
     },
     {
@@ -243,15 +243,15 @@
     },
     {
       "path": "skills/code/SKILL.md",
-      "fingerprint": "sha256:f2677c9193139cfd9b525dfc0dec7b6b5a9d2a5cd5cef117d835fa3bbb908e2c",
+      "fingerprint": "sha256:ab1cfb42be6ceb7d34e637f19135bff917fca4e8796b3186dd5244a39e2ad323",
       "status": "current",
       "role": "skill",
       "authoritativeFor": [
         "code-skill"
       ],
       "acknowledgement": {
-        "at": "2026-11-26T22:46:20.985Z",
-        "reason": "Reviewed the updated agent guidance, review labels, and compaction preference nomination against implementation, tests, and actual local verification. Existing release and broader documentation review flags remain open."
+        "at": "2026-11-27T10:38:05.547Z",
+        "reason": "Reviewed the R and Quarto route and rechecked both printed examples, including the staged example with the requested sum/polynomial defaults and a planned emmeans contrast. Existing broader review flags remain open."
       }
     },
     {

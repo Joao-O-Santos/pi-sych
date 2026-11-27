@@ -32,4 +32,4 @@ on the result. Select the smallest applicable route.
 | history or collaboration | [Git](modules/git/guidance.md) |
 | package or release work | [npm](modules/npm/guidance.md) |
 | web application implementation | [web](modules/web/guidance.md) |
-| R analysis or Quarto code | [R and Quarto](../analyze/modules/r-quarto/guidance.md) |
+| small R script or Quarto workflow | [R and Quarto](../analyze/modules/r-quarto/guidance.md) |

@@ -4,6 +4,9 @@ Notable user-facing changes to Pi Sych, in reverse version order.
 
 ## Unreleased
 
+- Add runnable R and Quarto examples for a small exercise and a staged
+  analysis with reusable data and results.
+
 ## 8.2.3
 
 - Patch release: refine built-in guidance and correct compaction and
