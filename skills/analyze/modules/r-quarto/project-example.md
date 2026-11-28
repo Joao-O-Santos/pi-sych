@@ -69,7 +69,7 @@ print(Anova(m, type = 3))
 
 means <- emmeans(m, ~ condition)
 comparison <- pairs(means, reverse = TRUE)  # shade minus open
-ci <- confint(comparison)
+ci <- summary(comparison, infer = c(TRUE, FALSE))
 result <- data.frame(
   contrast = ci$contrast,
   estimate_mm = ci$estimate,
@@ -89,7 +89,9 @@ source("analysis/estimate.R", local = new.env())
 ```
 
 The coefficient table summarizes the fit, and the Type III table tests the
-condition term. The saved result answers the planned directional comparison.
+condition term. The saved result includes a confidence interval for the
+planned directional comparison, which the default pairwise table does not
+show.
 
 The runner lists the stages in order. The separate environments let the
 analysis depend on the prepared CSV rather than objects left by preparation.

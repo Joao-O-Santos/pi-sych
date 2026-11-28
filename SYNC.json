@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "confirmedAt": "2026-11-27T10:42:19.568Z",
+  "confirmedAt": "2026-11-28T23:57:52.304Z",
   "artifacts": [
     {
       "path": "docs/code-tour.md",
@@ -22,7 +22,7 @@
     },
     {
       "path": "EVIDENCE.md",
-      "fingerprint": "sha256:8596d4019f52e2b48329107c559bd945333fe6ccf5c5189feb4d2af129590f77",
+      "fingerprint": "sha256:51ae68a5336ba58840b5927898e4cb7cb40fc4234d193b5e17fe197c20d97fad",
       "status": "current",
       "role": "evidence",
       "authoritativeFor": [
@@ -34,8 +34,8 @@
         "skills/_methods/claim-evidence/guidance.md"
       ],
       "acknowledgement": {
-        "at": "2026-11-27T10:42:19.568Z",
-        "reason": "Reviewed the coefficient, Type III, and factorial comparison examples and executed their printed code, including both repeated-measures fits. Retained unrelated review flags."
+        "at": "2026-11-28T23:57:52.304Z",
+        "reason": "Ran the shortened factorial example with temporary input and verified default interval output and the saved staged contrast. Preserved unrelated review flags."
       }
     },
     {

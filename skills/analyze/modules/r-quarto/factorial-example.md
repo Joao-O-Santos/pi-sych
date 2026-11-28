@@ -1,30 +1,19 @@
 # A 2 × 3 repeated-measures example
 
-In this invented study, each participant uses either paper or on-screen
-instructions (`A`). Each completes three timed attempts under each of three
-cue conditions (`B`). The ANOVA uses the mean time for each participant in
-each cue condition. A trial-level mixed model is an alternative when the
-trial-level variation matters to the analysis.
+Start with a prepared `data/attempts.csv` with one row per timed attempt:
+`id` identifies the participant, `A` is their assigned instruction format
+(two levels), `B` is the cue condition (three levels per participant), and
+`seconds` is the outcome. Each participant uses one format and completes
+multiple attempts per cue. The ANOVA uses participant-by-cue means.
 
 ```r
 library(afex)
 library(emmeans)
 
 options(contrasts = c("contr.sum", "contr.poly"))
-set.seed(19)
 
-n <- 48
-id <- factor(seq_len(n))
-cues <- c("plain", "marked", "guided")
-ds <- expand.grid(trial = 1:3, B = factor(cues, levels = cues), id = id)
-ds$A <- factor(rep(c("paper", "screen"), each = n / 2)[as.integer(ds$id)],
-               levels = c("paper", "screen"))
-participant <- rnorm(n, sd = 5)
-participant_cue <- rnorm(n * length(cues), sd = 3)
-ds$seconds <- 40 - 4 * (ds$B == "guided") +
-  3 * (ds$A == "screen" & ds$B == "plain") +
-  participant[ds$id] + participant_cue[interaction(ds$id, ds$B)] +
-  rnorm(nrow(ds), sd = 2)
+ds <- read.csv("data/attempts.csv")
+head(xtabs(~ id + B, data = ds))
 
 m <- aov_4(seconds ~ A * B + (B | id), data = ds,
            type = 3, fun_aggregate = mean)
@@ -32,7 +21,7 @@ m
 
 emm <- list(~ A, pairwise ~ B, pairwise ~ A | B, pairwise ~ B | A) |>
   emmeans(object = m, specs = _)
-confint(emm[["pairwise differences of A | B"]])
+emm
 ```
 
 | Specification | What it returns |
@@ -42,8 +31,9 @@ confint(emm[["pairwise differences of A | B"]])
 | `pairwise ~ A \| B` | Means for both instruction formats and their difference at each cue condition. |
 | `pairwise ~ B \| A` | Means for the three cue conditions and their pairwise differences within each instruction format. |
 
-Marginal means answer an average-over-conditions question; use the
-conditional means and comparisons to show how the pattern changes across
+The means tables include confidence intervals by default. Marginal means
+answer an average-over-conditions question; use the conditional means and
+comparisons to show how the pattern changes across
 conditions. To test whether one simple contrast differs from another,
 estimate that difference of contrasts directly. When reporting several
 comparisons, define the family and adjustment deliberately; the conditional

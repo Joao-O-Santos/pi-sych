@@ -8,9 +8,10 @@
   sum coding for the fit and estimates the planned contrast with `emmeans`.
 - Ran the printed Type III and coefficient-table calls and rendered
   the Quarto exercise with its fit, residual plot, and coefficient table.
-- Both `aov_4()` and `mixed()` produced the expected seven means and
-  contrast tables for the synthetic 2 × 3 design; the mixed fit was not
-  singular in the example run.
+- Ran the shortened 2 × 3 example against a temporary synthetic CSV.
+  Both fits returned the seven expected tables. The default means table
+  included confidence intervals; the default pairwise table did not.
+  The staged output retained its planned contrast interval.
 
 ## Agent guidance and preference proposals
 
