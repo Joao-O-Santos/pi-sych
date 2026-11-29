@@ -4,25 +4,18 @@ The studies and numbers below are illustrative.
 
 ## An association in familiar units
 
-> Mussels with shells 10 mm longer are estimated to be 1.9 g heavier
-> on average. The slope per millimetre was *b* = 0.19, *SE* = 0.03,
-> *t*(6) = 6.78, *p* < .001.
+> The model predicts 0.19 g more mass per additional millimetre of shell
+> length, *b* = 0.19, *SE* = 0.03, *t*(6) = 6.78, *p* < .001. That
+> corresponds to about 1.9 g more mass for mussels with shells 10 mm longer.
 
 This is the slope from the [R example](../r-quarto/examples.md). It compares
 different mussels; it does not estimate how much one mussel gains as it grows.
 
-## From minutes to hours
+## Practice time and test scores
 
-Suppose sleep was recorded in minutes and a linear model estimates a
-reaction-time slope of −0.08 ms per minute (*SE* = 0.02). Multiply both by
-60 to report the slope per hour, or fit the same model with
-`sleep_h <- sleep_min / 60` as the predictor scale.
-
-> People who slept an hour longer are estimated to respond 4.8 ms faster
-> on average, *b* = −4.8, *SE* = 1.2.
-
-Apply the same conversion to interval endpoints, if reported. The test
-of a zero slope is unchanged.
+> For each additional minute of practice, the model predicts a test score
+> 0.08 points higher, *b* = 0.08, *SE* = 0.02. In other words, students who
+> practised an hour longer are predicted to score 4.8 points higher.
 
 ## An interaction worth explaining
 

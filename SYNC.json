@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "confirmedAt": "2026-11-29T00:03:33.501Z",
+  "confirmedAt": "2026-11-29T00:06:09.927Z",
   "artifacts": [
     {
       "path": "docs/code-tour.md",
@@ -22,7 +22,7 @@
     },
     {
       "path": "EVIDENCE.md",
-      "fingerprint": "sha256:b409e3877cb0551291c1daa7067bbfbea8ae10895b3040028b8ddfe8595c12fe",
+      "fingerprint": "sha256:a602d9bca60a984e674dca4b7bcb976cbaf1f013eea8c0232301b318591dd9ea",
       "status": "current",
       "role": "evidence",
       "authoritativeFor": [
@@ -34,8 +34,8 @@
         "skills/_methods/claim-evidence/guidance.md"
       ],
       "acknowledgement": {
-        "at": "2026-11-29T00:03:33.501Z",
-        "reason": "Verified the revised cue coverage check, both factorial fits, and the slope and SE rescaling in R. Existing broader review flags remain open."
+        "at": "2026-11-29T00:06:09.927Z",
+        "reason": "Removed superseded per-hour coefficient rescaling from current evidence; checked the revised prose interpretations in R and passed the Markdown check."
       }
     },
     {
