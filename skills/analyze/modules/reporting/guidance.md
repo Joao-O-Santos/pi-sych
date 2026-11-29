@@ -8,9 +8,12 @@ units and identify the scale of the estimate. Use past tense for observed
 outcomes and present tense for warranted inferences about the population or
 process. Give the study conditions when they delimit the inference.
 
-- **Slope:** name the direction and what one unit of the predictor means for
-  the mean response. For an unstandardized slope, report *b*, its units and
-  *SE* or an interval. A slope across subjects compares subjects.
+- **Slope:** report the unstandardized *b* with its *SE* or interval. State
+  the units and direction in the prose; they need not be repeated beside
+  the statistics. If the recorded unit is too fine to interpret easily,
+  describe a meaningful increment within the observed range. If reporting
+  *b* on the new scale, rescale its *SE* and interval too. A slope across
+  subjects compares subjects.
 - **Groups:** give the comparison in the order used by the contrast. Keep
   each reported mean with its uncertainty. Use adjusted/model-estimated
   means when they answer the question; identify them as such.

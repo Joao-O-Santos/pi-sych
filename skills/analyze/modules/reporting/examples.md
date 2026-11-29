@@ -4,17 +4,25 @@ The studies and numbers below are illustrative.
 
 ## An association in familiar units
 
-> Mussels with longer shells tend to be heavier. For each additional
-> millimetre of shell length, the model estimates 0.19 g more mass on average,
-> *b* = 0.19 g/mm, *SE* = 0.03 g/mm, *t*(6) = 6.78, *p* < .001.
+> Mussels with shells 10 mm longer are estimated to be 1.9 g heavier
+> on average. The slope per millimetre was *b* = 0.19, *SE* = 0.03,
+> *t*(6) = 6.78, *p* < .001.
 
-This paragraph reports the slope from the [R example](../r-quarto/examples.md).
-It compares mussels of different lengths. If the question were whether an
-individual gains mass at this rate as it grows, we would need a different
-study. If the audience needs a significance statement, write “There is
-statistically significant evidence that mussels with longer shells are
-heavier.” Here significance qualifies the evidence; the estimate and units
-tell the reader how large the association is.
+This is the slope from the [R example](../r-quarto/examples.md). It compares
+different mussels; it does not estimate how much one mussel gains as it grows.
+
+## From minutes to hours
+
+Suppose sleep was recorded in minutes and a linear model estimates a
+reaction-time slope of −0.08 ms per minute (*SE* = 0.02). Multiply both by
+60 to report the slope per hour, or fit the same model with
+`sleep_h <- sleep_min / 60` as the predictor scale.
+
+> People who slept an hour longer are estimated to respond 4.8 ms faster
+> on average, *b* = −4.8, *SE* = 1.2.
+
+Apply the same conversion to interval endpoints, if reported. The test
+of a zero slope is unchanged.
 
 ## An interaction worth explaining
 

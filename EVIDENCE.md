@@ -11,7 +11,10 @@
 - Ran the shortened 2 × 3 example against a temporary synthetic CSV.
   Both fits returned the seven expected tables. The default means table
   included confidence intervals; the default pairwise table did not.
-  The staged output retained its planned contrast interval.
+  The staged output retained its planned contrast interval. The cue
+  check found an omitted participant–cue combination, and converting
+  minutes to hours multiplied the slope and SE by 60 without changing
+  the test.
 
 ## Agent guidance and preference proposals
 

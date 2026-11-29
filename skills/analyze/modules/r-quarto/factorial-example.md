@@ -2,18 +2,24 @@
 
 Start with a prepared `data/attempts.csv` with one row per timed attempt:
 `id` identifies the participant, `A` is their assigned instruction format
-(two levels), `B` is the cue condition (three levels per participant), and
-`seconds` is the outcome. Each participant uses one format and completes
-multiple attempts per cue. The ANOVA uses participant-by-cue means.
+(two levels), `B` is the cue condition (`plain`, `marked`, or `guided`),
+and `seconds` is the outcome. Each participant uses one format and
+completes multiple attempts per cue. Check for missing participant–cue
+combinations before fitting the ANOVA to participant-by-cue means.
 
 ```r
 library(afex)
+library(dplyr)
 library(emmeans)
+library(tidyr)
 
 options(contrasts = c("contr.sum", "contr.poly"))
 
 ds <- read.csv("data/attempts.csv")
-head(xtabs(~ id + B, data = ds))
+ds |>
+  count(id, B) |>
+  complete(id, B = c("plain", "marked", "guided"), fill = list(n = 0)) |>
+  filter(n == 0)
 
 m <- aov_4(seconds ~ A * B + (B | id), data = ds,
            type = 3, fun_aggregate = mean)
@@ -48,5 +54,6 @@ m
 ```
 
 The model allows participant-specific cue effects and retains variability
-among attempts. Choose the random effects from the design and check the fit
-before interpreting its tests or intervals.
+among attempts. Choose the random effects from the design. Leave fit
+warnings visible and investigate any convergence or singularity warning
+before interpreting the model.
