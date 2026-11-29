@@ -2,14 +2,16 @@
 
 Notable user-facing changes to Pi Sych, in reverse version order.
 
-## Unreleased
+## 8.2.4
 
+- Patch release: refine built-in examples and completion-reassessment
+  wording within the existing contract. No public schema, configuration,
+  trigger, or stored-state migration is required.
 - Add compact R and Quarto examples for a small exercise, staged
   analysis, and 2 × 3 repeated-measures comparisons.
 - Refine the prose, argument, and qualitative examples.
 - Ask the supervisor at optional completion reassessment to keep working
-  through completion within the authority already granted. No trigger,
-  configuration, or stored-state change.
+  through completion within the authority already granted.
 
 ## 8.2.3
 
