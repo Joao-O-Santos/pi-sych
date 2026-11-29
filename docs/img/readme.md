@@ -15,17 +15,11 @@ and dangling connector are gone. Tool availability does not establish
 credentials or access; acknowledgement is not correctness or approval.
 Small labels may require opening the full-size image.
 
-The following illustrations are useful for orientation but need the
-corrections noted below:
+The following illustrations are useful for orientation:
 
 - `workflow.png` is the general-audience overview: relevant skills and
   project files may help, workers are optional, and humans retain
   consequential decisions.
-- `supervisors_context.png` needs updating. Its recent/bounded
-  conversation and "no raw history dump" labels predate full-visible
-  input and token-aware fitting; its "resolved before compaction" label
-  incorrectly suggests unfinished tasks and open questions must be
-  settled first. See the compaction architecture for current behavior.
 - `skills_architecture.png` shows seven public umbrella skills and keeps
   skill-local modules and shared methods in the private building-block
   layer.
@@ -36,6 +30,9 @@ corrections noted below:
   Its terminal text, including `pi_sych run` and `pew-pew`, is
   decorative and does not describe supported Pi Sych commands or
   integrations.
+
+`supervisors_context.png` is retained as a historical asset only. See
+the [compaction design](../compaction-design.md) for current behavior.
 
 All diagrams are compact summaries. They do not replace the detailed
 contracts or establish semantic approval, source verification, or

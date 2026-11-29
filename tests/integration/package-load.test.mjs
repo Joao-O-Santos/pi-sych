@@ -284,7 +284,6 @@ test("package metadata keeps attribution and release version consistent", async 
 		"workflow.png",
 		"review_workflow.png",
 		"architecture.png",
-		"supervisors_context.png",
 		"skills_architecture.png",
 	])
 		assert.ok(packageReadme.includes(`${releaseImageBase}${image}`), image);

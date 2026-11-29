@@ -4,10 +4,12 @@ Notable user-facing changes to Pi Sych, in reverse version order.
 
 ## Unreleased
 
-- Add runnable R and Quarto examples for a small exercise and a staged
-  analysis with reusable data and results.
-- Show coefficient intervals, Type III tests, and marginal and simple
-  contrasts for a 2 × 3 repeated-measures design.
+- Add compact R and Quarto examples for a small exercise, staged
+  analysis, and 2 × 3 repeated-measures comparisons.
+- Refine the prose, argument, and qualitative examples.
+- Ask the supervisor at optional completion reassessment to keep working
+  through completion within the authority already granted. No trigger,
+  configuration, or stored-state change.
 
 ## 8.2.3
 

@@ -382,13 +382,9 @@ and native MCP changes.
 ![Pi Sych architecture: supervisor tools, workers, results, and project
 files](https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v8.2.3/docs/img/architecture.png)
 
-![Historical supervisor compaction illustration; see the correction
-below](https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v8.2.3/docs/img/supervisors_context.png)
-
-The compaction illustration is outdated: input now includes the full
-available visible conversation text subject to token fitting, not just
-recent bounded conversation, and unresolved tasks need not be resolved
-before compaction.
+See [configuration and
+compaction](docs/ARCHITECTURE.md#configuration-and-compaction) for what
+the supervisor carries forward when work is unfinished.
 
 ![Seven public skills and private module and method building
 blocks](https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v8.2.3/docs/img/skills_architecture.png)

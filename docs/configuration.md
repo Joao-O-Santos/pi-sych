@@ -59,9 +59,10 @@ workbench adds one hidden reassessment at Pi's final actionable
 `agent_before_settle` boundary after a completed run, only when there
 are no pending messages and Pi can continue. This requests one extra
 provider turn to check the state of work. The reminder asks the model to
-take the next authorized action, name a blocker, or stop without another
-recap if it has already answered. A guard prevents repeated reminders
-for that user message. This is separate from the compaction trigger.
+continue within the authority already granted until the task is complete
+or blocked. If already complete and answered, it asks for no second
+recap. A guard prevents repeated reminders for that user message. This
+is separate from the compaction trigger.
 
 `literatureDatabase` may be an absolute path or relative path. A
 relative global value is resolved from the global Pi Sych config

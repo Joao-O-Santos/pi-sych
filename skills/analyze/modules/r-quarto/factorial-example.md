@@ -16,26 +16,27 @@ library(tidyr)
 options(contrasts = c("contr.sum", "contr.poly"))
 
 ds <- read.csv("data/attempts.csv")
-ds |>
+missing_cues <- ds |>
   count(id, B) |>
   complete(id, B = c("plain", "marked", "guided"), fill = list(n = 0)) |>
   filter(n == 0)
+print(missing_cues)
 
 m <- aov_4(seconds ~ A * B + (B | id), data = ds,
            type = 3, fun_aggregate = mean)
-m
+print(m)
 
 emm <- list(~ A, pairwise ~ B, pairwise ~ A | B, pairwise ~ B | A) |>
   emmeans(object = m, specs = _)
-emm
+print(emm)
 ```
 
-| Specification | What it returns |
-| --- | --- |
-| `~ A` | Means for the two instruction formats, averaged over cue conditions. |
-| `pairwise ~ B` | Means for the three cue conditions, averaged over instruction formats, and the three pairwise differences. |
-| `pairwise ~ A \| B` | Means for both instruction formats and their difference at each cue condition. |
-| `pairwise ~ B \| A` | Means for the three cue conditions and their pairwise differences within each instruction format. |
+- `~ A`: format means averaged over cues.
+- `pairwise ~ B`: cue means averaged over formats and their pairwise
+  differences.
+- `pairwise ~ A | B`: format means and their difference at each cue.
+- `pairwise ~ B | A`: cue means and their pairwise differences within
+  each format.
 
 The means tables include confidence intervals by default. Marginal means
 answer an average-over-conditions question; use the conditional means and
@@ -50,7 +51,7 @@ then use the same `emmeans()` call with the new model:
 
 ```r
 m <- mixed(seconds ~ A * B + (B | id), data = ds, type = 3, method = "S")
-m
+print(m)
 ```
 
 The model allows participant-specific cue effects and retains variability

@@ -15,7 +15,7 @@ A useful response is to merge 1 and 2, move the boundary condition beside the
 definition, and retain 3 as the next move. Line editing first would hide the
 structural duplication.
 
-## Ordinary paragraph and exception
+## Turn a generic caveat into an evidential point
 
 Bad:
 
@@ -23,17 +23,21 @@ Bad:
 > merely incomplete—it is also, in many respects, fragmented. This significant
 > limitation underscores the importance of exercising caution.
 
-Better:
+Good:
 
 > The archive is incomplete and uneven. Missing correspondence limits what we
 > can say about why the policy changed, although the surviving minutes still
 > show when the change occurred.
 
-Why:
+Better:
 
-The revision gives the paragraph one evidential job in a natural register. It
-removes ceremonial framing, canned contrast, and a generic conclusion without
-hiding the limitation.
+> The surviving minutes date the policy change to the board's May meeting.
+> The correspondence leading up to that meeting is missing, so the record
+> tells us when the board acted, but little about what prompted it.
+
+The good version replaces generic caution with a specific limit. When
+the minutes support a date, the better version gives readers that
+finding first and explains exactly which question remains open.
 
 ## When the correct edit is no edit
 

@@ -50,12 +50,12 @@ compatibility authority, and code tour as a navigable source map. Use
 `docs/review-prompts.md` for optional review lenses. Avoid repeating
 full skill instructions across these pages.
 
-Review `SYNC.json` after changes to tracked documents. A stored
-fingerprint that no longer matches is evidence of a change, not
-permission to mark it approved. Update acknowledgement only after
-reviewing the new content and declared dependent artifacts. Preserve
-unresolved `needs-review` states and do not invent test results or
-review timestamps.
+Keep the repository's `SYNC.json` focused on the project brief and
+public documents that need coordinated review. It is not an inventory of
+source, release history, or check results. A stored fingerprint that no
+longer matches is evidence of a change, not permission to mark it
+approved. Acknowledge only content and declared dependents actually
+reviewed. Preserve unresolved review states and do not invent results.
 
 `make verify` checks types, style, source budget, coverage, packaging,
 and Git whitespace. Run `make site` separately to check the published

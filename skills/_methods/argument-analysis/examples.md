@@ -1,23 +1,24 @@
 # Argument-analysis examples
 
-## Rival explanation is not automatically a fallacy
+## A rival can challenge the explanation without overturning the result
 
-Claim:
+In a hypothetical trial, clinics randomly assigned to use redesigned
+discharge instructions had fewer medication errors than clinics using
+the original instructions. Nurses in the redesign arm also spent more
+time reviewing the instructions with patients. The authors attribute
+the decrease to simpler wording.
 
-> Training caused the higher scores because trained participants scored higher.
+Random assignment supports the effect of introducing the redesigned
+instructions as used in the trial. It does not separate the wording
+from the extra review it prompted. Even if errors fell most at clinics
+where review time increased most, review time was measured after
+assignment. That pattern could reflect which clinics had the staff to
+review instructions and follow up with patients.
 
-Map:
-
-- premise: trained participants had higher observed scores;
-- inference: the score difference was caused by training;
-- unstated assumption: assignment and measurement exclude material common
-  causes;
-- rival: prior ability affected both training uptake and scores;
-- discriminator: random assignment or credible adjustment using pre-training
-  ability.
-
-The rival shows underdetermination. It is not by itself a named logical
-fallacy, and it does not prove that training had no effect.
+Keep the effect of introducing the instructions; qualify the claim about
+how they worked. A study that independently assigns wording and review
+time could test whether simpler wording reduces errors at the same
+review duration.
 
 ## Weak premise versus overbroad scope
 

@@ -168,7 +168,8 @@ ordinary post-run handling. It injects one hidden message and requests
 one continuation only for a completed outcome, with no queued messages
 and `context.canContinue` true. A per-user-message guard prevents
 recursive reassessment; a new user message resets it. The reminder asks
-the supervisor to take the next authorized action or name a blocker.
+the supervisor to keep working through completion, including necessary
+verification, within the authority already granted or until blocked.
 When the request is complete and already answered, it asks for no second
 recap. Pi Sych preserves entries proposed by earlier boundary handlers.
 This trigger is separate from compaction.
