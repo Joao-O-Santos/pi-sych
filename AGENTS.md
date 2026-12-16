@@ -21,7 +21,7 @@ bounded delegation, and human-owned judgment.
 - A hash mismatch proves only that content changed after
   acknowledgement.
 - Use Pi-native MCP/codemode only for explicit worker remote research;
-  retain Plannotator as a narrow review adapter.
+  keep human review tools independent of Pi Sych.
 - Prefer Pi's built-in tools and project-native checks over wrapper
   infrastructure.
 - Do not describe worker tool modes as sandboxes.

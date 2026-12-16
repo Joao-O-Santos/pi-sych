@@ -13,7 +13,8 @@ leaving consequential decisions with people.
 bounded workers. TypeScript owns mechanical checks and state changes;
 skills and conversation carry interpretation. Compaction preserves
 active-task working memory without rewriting durable project decisions.
-Plannotator is an optional review adapter, not a workflow controller.
+Human review tools are independent integrations, not workflow
+controllers.
 
 {accepted} Continue authorized work through completion or a genuine
 blocker. Take scope and consequential decisions from the owner. Do not

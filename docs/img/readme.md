@@ -4,16 +4,11 @@ The explanatory PNGs are illustrations, not executable architecture
 specifications. README, architecture, configuration, migration, and
 public-contract prose is authoritative for details.
 
-## Reviewed v8 assets
+## Diagram assets
 
-`architecture.png` has been corrected and visually reviewed. It shows
-mechanical project check/acknowledge operations, clean-or-trajectory
-bounded assignment context, ordinary versus explicitly enabled remote-
-research workers using Pi-native MCP/codemode and their own `mcp.json`,
-and Plannotator as an optional review adapter. The obsolete MCPorter box
-and dangling connector are gone. Tool availability does not establish
-credentials or access; acknowledgement is not correctness or approval.
-Small labels may require opening the full-size image.
+`architecture.png` is a historical v8 illustration: it depicts a
+Plannotator adapter that is no longer part of Pi Sych. Use the
+architecture prose for the current package.
 
 The following illustrations are useful for orientation:
 

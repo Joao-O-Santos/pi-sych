@@ -9,11 +9,10 @@ and native MCP servers; Pi Sych adds no capability-startup inventory.
 ## Repository map and guidance boundaries
 
 The package separates **runtime mechanisms** from **model guidance**.
-The public Pi entry points are `extensions/workbench/index.ts` and
-`extensions/plannotator/index.ts`; `extensions/worker/index.ts` is
-loaded by dispatched workers rather than installed as a supervisor entry
-point. The workbench delegates to small files in
-`extensions/workbench/src/`:
+The public Pi entry point is `extensions/workbench/index.ts`;
+`extensions/worker/index.ts` is loaded by dispatched workers rather than
+installed as a supervisor entry point. The workbench delegates to small
+files in `extensions/workbench/src/`:
 
 | Source | Responsibility |
 |------------------------------------|------------------------------------|
@@ -22,7 +21,6 @@ point. The workbench delegates to small files in
 | `compaction.ts` | Token-fitted visible conversation and bounded project snapshots, tolerant recovery of optional memory/proposal entries, and unreviewed inbox proposals, without changing canonical semantic decisions. |
 | `config-directory.ts`, `validation.ts` | Configuration resolution and mechanical validation. |
 | `literature-search.ts` | Read-only local SQLite discovery. |
-| `plannotator.ts` | Optional review integration support. |
 
 The **seven public skills** are `project`, `write`, `analyze`, `code`,
 `review`, `research`, and `automation`. Each `skills/<name>/SKILL.md` is
@@ -51,11 +49,11 @@ reports **LLM review** and name the lens. A worker's `limitations` field
 records material execution or evidence limits separately.
 
 Review guidance also distinguishes provenance and authority. Author
-comments recorded through Plannotator remain author feedback; co-author
-and human peer-review feedback warrant different handling from advisory
-independent LLM criticism. The supervisor compares review findings with
-project decisions and evidence before revision; no mechanical status or
-worker result confers editorial approval.
+comments remain author feedback; co-author and human peer-review
+feedback warrant different handling from advisory independent LLM
+criticism. The supervisor compares review findings with project
+decisions and evidence before revision; no mechanical status or worker
+result confers editorial approval.
 
 ## Dispatch and worker lifecycle
 
@@ -150,11 +148,8 @@ source path is the handoff to an available document/PDF capability.
 
 Pi owns MCP transport, server discovery, authentication and `/mcp`. Use
 native `/mcp` or `pi mcp` commands rather than a Pi Sych wrapper.
-Plannotator is separate from the workbench: it is a narrow human-review
-adapter that brings feedback from a message or file back into the review
-flow rather than controlling plans or project state. Independently
-installed document, web and browser tools can satisfy capability needs
-without package-specific runtime coupling.
+Independently installed review, document, web and browser tools can
+satisfy capability needs without package-specific runtime coupling.
 
 For declarations and source links generated from the current runtime
 source, see the [live generated code

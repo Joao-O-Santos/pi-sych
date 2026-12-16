@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
-import { DEFAULT_CONFIG } from "../../.test-build/workbench/src/config-directory.js";
 import piSychWorker from "../../.test-build/worker/index.js";
 import { bootstrapWorkerAgentDir } from "../../scripts/bootstrap-worker-agent-dir.mjs";
 
@@ -93,6 +92,11 @@ function getCommands(args, env, cwd = process.cwd()) {
 		child.once("error", reject);
 		child.once("close", () => {
 			clearTimeout(timeout);
+			// Pi 1.10 warns when an intentionally isolated agent directory has no models.
+			stderr = stderr.replace(
+				/^Warning: No models available\. Use \/login to log into a provider via OAuth or API key\. See:\n  [^\n]*\/docs\/providers\.md\n  [^\n]*\/docs\/models\.md\n/m,
+				"",
+			);
 			if (commands) resolvePromise({ commands, stderr });
 			else reject(new Error(`Pi RPC closed without get_commands\n${stderr}`));
 		});
@@ -125,90 +129,6 @@ test("core workbench extension loads without optional integrations", async (t) =
 	assert.equal(
 		names.some((name) => name.startsWith("plannotator-")),
 		false,
-	);
-});
-
-test("both extensions load when the project manifest is invalid", async (t) => {
-	const root = await tempRoot(t, "pi-sych-invalid-project-"),
-		agentDir = await tempRoot(t, "pi-sych-invalid-agent-");
-	await writeFile(join(root, "SYNC.json"), JSON.stringify({ version: 2, artifacts: [] }));
-	const { commands, stderr } = await getCommands(
-		[
-			"--mode",
-			"rpc",
-			"--no-session",
-			"--no-extensions",
-			"--extension",
-			resolve("extensions/workbench/index.ts"),
-			"--extension",
-			resolve("extensions/plannotator/index.ts"),
-			"--no-skills",
-			"--no-prompt-templates",
-			"--no-themes",
-			"--no-context-files",
-		],
-		{ PI_CODING_AGENT_DIR: agentDir },
-		root,
-	);
-	assert.equal(stderr, "");
-	const names = commands.map((command) => command.name);
-	assert.ok(names.includes("pi-sych-status"));
-	assert.ok(names.includes("plannotator-review"));
-});
-
-test("Plannotator extension registers only its three commands", async (t) => {
-	const agentDir = await tempRoot(t, "pi-sych-plannotator-");
-	const { commands, stderr } = await getCommands(
-		[
-			"--mode",
-			"rpc",
-			"--no-session",
-			"--no-extensions",
-			"--extension",
-			resolve("extensions/plannotator/index.ts"),
-			"--no-skills",
-			"--no-prompt-templates",
-			"--no-themes",
-			"--no-context-files",
-		],
-		{ PI_CODING_AGENT_DIR: agentDir },
-	);
-	assert.equal(stderr, "");
-	assert.deepEqual(
-		commands
-			.map((command) => command.name)
-			.filter((name) => name.startsWith("plannotator-"))
-			.sort(),
-		["plannotator-annotate", "plannotator-last", "plannotator-review"],
-	);
-});
-
-test("Pi Sych config does not control Plannotator resource loading", async (t) => {
-	const agentDir = await tempRoot(t, "pi-sych-manual-review-");
-	await mkdir(join(agentDir, "pi-sych"), { recursive: true });
-	await writeFile(join(agentDir, "pi-sych", "config.json"), JSON.stringify(DEFAULT_CONFIG));
-	const { commands, stderr } = await getCommands(
-		[
-			"--mode",
-			"rpc",
-			"--no-session",
-			"--no-extensions",
-			"--extension",
-			resolve("extensions/plannotator/index.ts"),
-			"--no-skills",
-			"--no-prompt-templates",
-			"--no-themes",
-			"--no-context-files",
-		],
-		{ PI_CODING_AGENT_DIR: agentDir },
-	);
-	assert.equal(stderr, "");
-	assert.deepEqual(
-		commands
-			.map((command) => command.name)
-			.filter((name) => name.startsWith("plannotator-"))
-			.sort(),
-		["plannotator-annotate", "plannotator-last", "plannotator-review"],
 	);
 });
 
@@ -270,10 +190,7 @@ test("package metadata keeps attribution and release version consistent", async 
 	assert.equal(lockfile.packages[""].version, manifest.version);
 	assert.equal(manifest.peerDependencies["@earendil-works/pi-coding-agent"], ">=0.99.2");
 	assert.deepEqual(lockfile.packages[""].peerDependencies, manifest.peerDependencies);
-	assert.deepEqual(manifest.pi.extensions, [
-		"./extensions/workbench/index.ts",
-		"./extensions/plannotator/index.ts",
-	]);
+	assert.deepEqual(manifest.pi.extensions, ["./extensions/workbench/index.ts"]);
 	assert.deepEqual(manifest.pi.skills, ["./skills"]);
 	assert.deepEqual(manifest.pi.prompts, ["./prompts"]);
 	const releaseImageBase = `https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v${manifest.version}/docs/img/`;
@@ -283,14 +200,10 @@ test("package metadata keeps attribution and release version consistent", async 
 		"logo.png",
 		"workflow.png",
 		"review_workflow.png",
-		"architecture.png",
 		"skills_architecture.png",
 	])
 		assert.ok(packageReadme.includes(`${releaseImageBase}${image}`), image);
-	assert.deepEqual(Object.keys(manifest.optionalDependencies).sort(), [
-		"@plannotator/pi-extension",
-		"jiti",
-	]);
+	assert.equal(manifest.optionalDependencies, undefined);
 	assert.equal(manifest.dependencies, undefined);
 	assert.deepEqual(lockfile.packages[""].optionalDependencies, manifest.optionalDependencies);
 });
@@ -340,6 +253,7 @@ test("packed install omitting optional dependencies retains the core package", a
 		assert.equal((await stat(join(packageRoot, path))).isFile(), true, path);
 	for (const retired of ["ARCHITECTURE.md", "LICENSE", "config", "benchmarks", "static"])
 		await assert.rejects(stat(join(packageRoot, retired)));
+	await assert.rejects(stat(join(packageRoot, "extensions/plannotator")));
 	await assert.rejects(stat(join(install, "node_modules/@plannotator/pi-extension")));
 	await assert.rejects(stat(join(install, "node_modules/pi-mcporter")));
 	await assert.rejects(stat(join(packageRoot, "extensions/workbench/src/mcporter.ts")));
@@ -352,8 +266,6 @@ test("packed install omitting optional dependencies retains the core package", a
 			"--no-extensions",
 			"--extension",
 			join(packageRoot, "extensions/workbench/index.ts"),
-			"--extension",
-			join(packageRoot, "extensions/plannotator/index.ts"),
 			"--no-skills",
 			"--no-prompt-templates",
 			"--no-themes",
@@ -368,47 +280,6 @@ test("packed install omitting optional dependencies retains the core package", a
 	assert.equal(
 		names.some((name) => name.startsWith("plannotator-")),
 		false,
-	);
-});
-
-test("packed install with optional dependencies exposes the three Plannotator commands", async (t) => {
-	const root = await tempRoot(t, "pi-sych-packed-optionals-");
-	const tarballs = join(root, "tarballs"),
-		install = join(root, "install");
-	await mkdir(tarballs);
-	await run("npm", ["pack", "--pack-destination", tarballs], { cwd: process.cwd() });
-	const packageFile = join(tarballs, (await readdir(tarballs))[0]);
-	await mkdir(install);
-	await run("npm", ["init", "-y"], { cwd: install });
-	await run("npm", ["install", "--ignore-scripts", packageFile], { cwd: install });
-	const packageRoot = join(install, "node_modules/pi-sych");
-	for (const dependency of ["@plannotator/pi-extension", "jiti"])
-		assert.ok((await stat(join(install, "node_modules", dependency))).isDirectory());
-	const { commands, stderr } = await getCommands(
-		[
-			"--mode",
-			"rpc",
-			"--no-session",
-			"--no-extensions",
-			"--extension",
-			join(packageRoot, "extensions/workbench/index.ts"),
-			"--extension",
-			join(packageRoot, "extensions/plannotator/index.ts"),
-			"--no-skills",
-			"--no-prompt-templates",
-			"--no-themes",
-			"--no-context-files",
-		],
-		{ PI_CODING_AGENT_DIR: join(install, "agent") },
-		install,
-	);
-	assert.equal(stderr, "");
-	assert.deepEqual(
-		commands
-			.map((command) => command.name)
-			.filter((name) => name.startsWith("plannotator-"))
-			.sort(),
-		["plannotator-annotate", "plannotator-last", "plannotator-review"],
 	);
 });
 

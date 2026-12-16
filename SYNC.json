@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "confirmedAt": "2026-11-29T00:30:37.956Z",
+  "confirmedAt": "2026-12-16T14:08:31.135Z",
   "artifacts": [
     {
       "path": "PROJECT.md",
-      "fingerprint": "sha256:bf65e2764e3a7b99b474ddee6b8185e69ff64ca0bd8ebd9466c393632b6121f2",
+      "fingerprint": "sha256:2c4de258084513139cbc468fc0ec795465fa1c301b65f9468149e1e754a2762b",
       "status": "current",
       "role": "project",
       "authoritativeFor": [
@@ -15,13 +15,13 @@
         "accepted-direction"
       ],
       "acknowledgement": {
-        "at": "2026-11-29T00:30:37.956Z",
-        "reason": "Reviewed project scope, public documentation, and tracked dependencies against the current implementation and package checks."
+        "at": "2026-12-16T14:08:31.135Z",
+        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
       }
     },
     {
       "path": "README.md",
-      "fingerprint": "sha256:bac656d713215bb05092a353e7a19bb9376f13a7d5c455abe91fd005d8fdb963",
+      "fingerprint": "sha256:ad36cd9f71b39cc7d68d7a057377c6a16dc9978feb97a8cff44e13aa195ec4a2",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
@@ -29,8 +29,8 @@
         "human-review-limits"
       ],
       "acknowledgement": {
-        "at": "2026-11-29T00:30:37.956Z",
-        "reason": "Reviewed project scope, public documentation, and tracked dependencies against the current implementation and package checks."
+        "at": "2026-12-16T14:08:31.135Z",
+        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
       },
       "updateFrom": [
         "docs/ARCHITECTURE.md",
@@ -39,15 +39,15 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "fingerprint": "sha256:7853ee01650a04672db471c5a38c25624f2ffc53e0bd4c6e6a11d6094966cfad",
+      "fingerprint": "sha256:93c16d4b177fb6a66d83eb2bcfb13bf73dbd8c2a71bf9278f0661570920e29d5",
       "status": "current",
       "role": "architecture",
       "authoritativeFor": [
         "implemented-architecture"
       ],
       "acknowledgement": {
-        "at": "2026-11-29T00:30:37.956Z",
-        "reason": "Reviewed project scope, public documentation, and tracked dependencies against the current implementation and package checks."
+        "at": "2026-12-16T14:08:31.135Z",
+        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
       },
       "updateFrom": [
         "docs/configuration.md"
@@ -55,28 +55,28 @@
     },
     {
       "path": "docs/configuration.md",
-      "fingerprint": "sha256:3591d34f6a6ff1532e645ff056d1b78aed8b1d2c2deb4dfa995e5f3346bd5aef",
+      "fingerprint": "sha256:01178224ad21512f75ff7f8f4158e9c7bb4d8a2a4c90dd13a729c153422025c5",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
         "configuration"
       ],
       "acknowledgement": {
-        "at": "2026-11-29T00:30:37.956Z",
-        "reason": "Reviewed project scope, public documentation, and tracked dependencies against the current implementation and package checks."
+        "at": "2026-12-16T14:08:31.135Z",
+        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
       }
     },
     {
       "path": "docs/public-contract.md",
-      "fingerprint": "sha256:8b0057eff617c13872e80798d47560d8141fb0c5250565c12c69834cb60531a4",
+      "fingerprint": "sha256:ab5a28ca7bc9cd3918810b2044f49f97f4e5de2a3208c7f011235e97ff2a8eb7",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
         "compatibility"
       ],
       "acknowledgement": {
-        "at": "2026-11-29T00:30:37.956Z",
-        "reason": "Reviewed project scope, public documentation, and tracked dependencies against the current implementation and package checks."
+        "at": "2026-12-16T14:08:31.135Z",
+        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
       },
       "updateFrom": [
         "docs/configuration.md"
@@ -84,15 +84,15 @@
     },
     {
       "path": "docs/migration-v7-to-v8.md",
-      "fingerprint": "sha256:4702230212944ff6b130191193cc68b667b1140b1be6329a527a606dcd5dcfac",
+      "fingerprint": "sha256:8cc37af7f85bf04015d375dd0a5b124d5ff6d7139e384d93d2c8c29533ca927a",
       "status": "current",
       "role": "migration-guide",
       "authoritativeFor": [
         "v7-to-v8-user-configuration-migration"
       ],
       "acknowledgement": {
-        "at": "2026-11-29T00:30:37.956Z",
-        "reason": "Reviewed project scope, public documentation, and tracked dependencies against the current implementation and package checks."
+        "at": "2026-12-16T14:08:31.135Z",
+        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
       },
       "updateFrom": [
         "docs/configuration.md",

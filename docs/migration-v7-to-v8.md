@@ -68,8 +68,9 @@ obsolete v7 keys; migrate their associated settings as follows:
   150,000-token default, including when the old trigger was disabled. There
   is no separate proactive-off setting: `compaction.custom: false` disables
   both proactive triggering and Pi Sych custom summaries.
-- `review.mode` — use Pi's resource selection to load or disable the separate
-  Plannotator extension.
+- `review.mode` — v8 used Pi's resource selection for its separate
+  Plannotator adapter. In v9 that adapter is removed; install Plannotator
+  independently if desired.
 
 Do not put provider credentials or tokens in Pi Sych config. Use native Pi
 configuration and authentication for providers and MCP servers.

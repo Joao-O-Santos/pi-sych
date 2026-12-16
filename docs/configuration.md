@@ -239,9 +239,9 @@ skill.
 ## Native Pi resource and MCP controls
 
 Use native Pi configuration and `pi config` to select independently
-loadable extensions and other Pi resources. Plannotator remains a
-separately selectable human-review adapter. Native Pi owns MCP transport
-and authentication: configure MCP in the worker agent directory, setting
+loadable extensions and other Pi resources. Human-review tools can be
+installed independently. Native Pi owns MCP transport and
+authentication: configure MCP in the worker agent directory, setting
 `PI_CODING_AGENT_DIR=<global Pi Sych config directory>/worker-agent`
 when running `pi mcp add`, `pi mcp list`, `pi mcp login`, or
 `pi mcp logout`. Use `/mcp` in a worker session to inspect its servers.

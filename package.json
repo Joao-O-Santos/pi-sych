@@ -1,6 +1,6 @@
 {
   "name": "pi-sych",
-  "version": "8.2.4",
+  "version": "9.0.0",
   "description": "General project and artifact development workbench for Pi",
   "files": [
     "templates",
@@ -79,8 +79,7 @@
   },
   "pi": {
     "extensions": [
-      "./extensions/workbench/index.ts",
-      "./extensions/plannotator/index.ts"
+      "./extensions/workbench/index.ts"
     ],
     "skills": [
       "./skills"
@@ -88,11 +87,7 @@
     "prompts": [
       "./prompts"
     ],
-    "image": "https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v8.2.4/docs/img/logo.png",
+    "image": "https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v9.0.0/docs/img/logo.png",
     "changelogPath": "./docs/CHANGELOG.md"
-  },
-  "optionalDependencies": {
-    "@plannotator/pi-extension": "latest",
-    "jiti": "latest"
   }
 }

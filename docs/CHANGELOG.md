@@ -2,6 +2,16 @@
 
 Notable user-facing changes to Pi Sych, in reverse version order.
 
+## 9.0.0
+
+- Breaking: remove the Plannotator adapter, its bundled commands and
+  dependencies, and automatic project-local feedback sidecars. Install
+  Plannotator independently for its review interfaces and Inbox;
+  existing feedback files are not changed.
+- Shorten the optional completion reminder while preserving its existing
+  opt-in trigger and authorization boundary. Supervisor model status is
+  unchanged.
+
 ## 8.2.4
 
 - Patch release: refine built-in examples and completion-reassessment

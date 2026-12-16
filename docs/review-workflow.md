@@ -220,18 +220,13 @@ modes do not remove the worker process's underlying host permissions.
 
 ## Human review tools
 
-- `/plannotator-last` annotates the last assistant response and returns
-  feedback to the conversation.
-- `/plannotator-annotate <file>` accepts only a project-local `.md` or
-  `.mdx` file and writes feedback to `<file>.feedback.md`.
-- `/plannotator-review` records code-review feedback in
-  `<projectRoot>/PLANNOTATOR_REVIEW.md`.
-
-These are review interfaces, not a plan controller or automatic approval
-system. Plannotator is a separate optional extension: disable it with
-`pi config` or package extension filtering without changing the core
-review workflow. See the [public contract](public-contract.md) for the
-supported boundary.
+Use a review interface independently of Pi Sych, or give feedback in the
+conversation. For example, [Plannotator](https://plannotator.ai/) offers
+its own Pi extension and Inbox. Pi Sych neither installs nor controls
+it, and no longer writes automatic project-local feedback sidecars. Save
+a review or decision in a project file when the work needs a durable
+record. Existing sidecars are left untouched. Plannotator Inbox is
+separate from Pi Sych's unreviewed-proposal `INBOX.md`.
 
 ## What isolation does and does not guarantee
 

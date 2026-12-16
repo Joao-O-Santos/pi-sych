@@ -33,7 +33,6 @@ internal implementation details.
 | Fingerprints or dependency acknowledgement | `project-files.ts`, `project-status.ts` | State and acknowledgement tests; `SYNC.json` |
 | Local literature discovery | `literature-search.ts` | Database fixtures; configuration |
 | Domain-specific review or writing behavior | Public skill, routed module, or shared method | Skill routing and task-level evaluation |
-| Optional review interface | `extensions/plannotator/` | Adapter tests and review workflow |
 | Optional review lens | `prompts/review-*.md` | Prompt discovery and review skill consistency |
 
 Do not turn a documentation-only clarification into a new runtime

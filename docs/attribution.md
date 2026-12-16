@@ -171,9 +171,8 @@ releases used MCPorter; this is historical attribution, not a current
 dependency.
 
 [Plannotator](https://github.com/backnotprop/plannotator) provides
-browser annotation and code-review interfaces. These are dependencies or
-integrations, not sources for the writing and reasoning methods. Their
-own licenses govern their packages.
+independently installable browser annotation and code-review interfaces;
+it is not a Pi Sych dependency. Its own license governs its package.
 
 `templates/revealjs-baseline.css` is adapted from the Pi Sych author's
 own talk styles, not third-party CSS. The argument-analysis and

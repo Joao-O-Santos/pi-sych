@@ -134,10 +134,11 @@ test("workbench wires status, worker, compaction, and one-shot completion reasse
 	assert.deepEqual(reassessment.entries[0], earlier);
 	const reminder = reassessment.entries[1];
 	assert.equal(reminder.display, false);
-	assert.match(reminder.content, /keep working until the authorized task is complete/);
-	assert.match(reminder.content, /Stay within the authority granted/);
+	assert.match(reminder.content, /Is the user's request complete\?/);
+	assert.match(reminder.content, /genuinely blocked.*within the granted authority/);
+	assert.match(reminder.content, /carry on/);
 	assert.match(reminder.content, /If blocked, name the blocker/);
-	assert.match(reminder.content, /stop without a second recap/);
+	assert.match(reminder.content, /stop without another recap/);
 	// A completed reassessment settles without requesting a second continuation.
 	assert.equal(await beforeSettle(settledBoundary, ctx), undefined);
 

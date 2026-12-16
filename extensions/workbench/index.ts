@@ -103,7 +103,7 @@ export const shouldTriggerCompletionReassessment = (
 	enabled && outcome === "completed" && pendingMessages === 0 && canContinue && !alreadyTriggered;
 const COMPLETION_REASSESSMENT_TYPE = "pi-sych-completion-reassessment";
 const COMPLETION_REASSESSMENT_PROMPT =
-	"Check what remains against the full current request and the authorization the user has given. Continue now and keep working until the authorized task is complete, including necessary verification, or until a genuine blocker prevents further progress. Do not stop at a partial result or a suggested next step when you can do the work. Stay within the authority granted. If blocked, name the blocker and what would resolve it. If the request is complete and already answered, stop without a second recap.";
+	"Is the user's request complete? If not, are you genuinely blocked from doing anything more within the granted authority? Unless it is complete or genuinely blocked, carry on. If blocked, name the blocker and what would resolve it. If already answered, stop without another recap.";
 export async function configuredSupervisorInstructions(cwd: string, existing = "") {
 	return supervisorInstructionsForProject(await resolveProject(cwd), existing);
 }
