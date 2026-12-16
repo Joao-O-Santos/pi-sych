@@ -233,6 +233,51 @@ test("workbench lifecycle and status commands cover configured branches", async 
 	);
 });
 
+test("status distinguishes unchecked inbox from checked counts and preserves read errors", async (t) => {
+	const root = await mkdtemp(join(tmpdir(), "pi-sych-status-count-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	const extension = await capturedExtension(piSychWorkbench, t);
+	const status = extension.tools.find((tool) => tool.name === "project_status");
+	const notifications = [];
+	const ctx = {
+		cwd: root,
+		ui: { notify: (message, type) => notifications.push({ message, type }) },
+	};
+	const check = () => status.execute("id", { action: "check" }, undefined, undefined, ctx);
+	const sync = join(root, "SYNC.json");
+	const inbox = join(root, "INBOX.md");
+	await writeFile(inbox, "- {project} First proposal\n- {todo} Second proposal\n");
+	for (const value of [
+		undefined,
+		"{invalid",
+		JSON.stringify({ version: 2, confirmedAt: "now", artifacts: [{ path: "x" }] }),
+	]) {
+		if (value !== undefined) await writeFile(sync, value);
+		const result = await check();
+		assert.ok(result.details.syncError);
+		assert.equal(result.details.pendingPromotions, null);
+		assert.match(result.content[0].text, /Pending proposal count unavailable; inbox not checked/);
+		await extension.commandHandlers.get("pi-sych-status").handler("", ctx);
+		assert.equal(notifications.at(-1).type, "info");
+		assert.match(
+			notifications.at(-1).message,
+			/Pending proposal count unavailable; inbox not checked/,
+		);
+	}
+	await writeFile(sync, JSON.stringify({ version: 2, confirmedAt: "now", artifacts: [] }));
+	let result = await check();
+	assert.equal(result.details.pendingPromotions, 2);
+	assert.match(result.content[0].text, /Pending memory proposals: 2/);
+	await rm(inbox);
+	result = await check();
+	assert.equal(result.details.pendingPromotions, 0);
+	assert.doesNotMatch(result.content[0].text, /Pending proposal count unavailable/);
+	await mkdir(inbox);
+	await assert.rejects(check());
+	await extension.commandHandlers.get("pi-sych-status").handler("", ctx);
+	assert.equal(notifications.at(-1).type, "error");
+});
+
 test("worker output is reduced to result essentials", () => {
 	assert.match(
 		formatDispatchWorkerOutcome({

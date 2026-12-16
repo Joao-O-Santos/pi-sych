@@ -262,7 +262,7 @@ export async function checkProjectStatus(
 }
 export function formatProjectStatusCheck(
 	state: ProjectStatusCheck,
-	pending = 0,
+	pending: number | null = null,
 	inboxPath = "INBOX.md",
 ): string {
 	const lines = ["Project status", "", `Root: ${state.projectRoot}`],
@@ -303,7 +303,8 @@ export function formatProjectStatusCheck(
 		)
 			lines.push("", "All tracked files match their recorded hashes.");
 	}
-	if (pending) lines.push("", `Pending memory proposals: ${pending}`, `Review: ${inboxPath}`);
+	if (pending === null) lines.push("", "Pending proposal count unavailable; inbox not checked.");
+	else if (pending) lines.push("", `Pending memory proposals: ${pending}`, `Review: ${inboxPath}`);
 	lines.push("", "A changed hash establishes changed content, not conceptual drift or authority.");
 	return lines.join("\n");
 }

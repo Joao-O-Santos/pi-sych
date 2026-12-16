@@ -120,7 +120,7 @@ async function supervisorInstructionsForProject(project: ResolvedProject, existi
 async function statusView(cwd: string, model?: { provider: string; id: string }) {
 	const state = await checkProjectStatus(cwd);
 	const project = state.syncError ? undefined : await resolveProject(cwd);
-	const pending = project ? await pendingPromotions(project) : 0;
+	const pending = project ? await pendingPromotions(project) : null;
 	const inbox = project ? showPath(project.projectRoot, project.canonical.inbox) : "INBOX.md";
 	const modelInfo = describeSupervisorModel(model, loadOptionalModelCatalog(state.projectRoot));
 	const text = formatProjectStatusCheck(state, pending, inbox);

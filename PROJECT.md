@@ -29,9 +29,10 @@ dependencies in `SYNC.json`. Git and the changelog hold release history.
 
 ## Previous action
 
-{verified} v8.2.3 is published. The local R and reporting guidance
-follow-ups and owner review revisions have not been published.
+{verified} v9.0.0 is published. The v9.0.1 patch corrects status
+reporting and compatibility documentation.
 
 ## Immediate next step
 
-No open implementation task. A release or push requires authorization.
+Keep status reporting and compatibility documentation aligned with the
+implementation.

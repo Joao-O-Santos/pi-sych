@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "confirmedAt": "2026-12-16T14:15:08.352Z",
+  "confirmedAt": "2026-12-16T17:46:43.554Z",
   "artifacts": [
     {
       "path": "PROJECT.md",
-      "fingerprint": "sha256:2c4de258084513139cbc468fc0ec795465fa1c301b65f9468149e1e754a2762b",
+      "fingerprint": "sha256:ce36cf4211825daf92a2aebd05ed9829f942226595e54064536e9c16e28dc1c9",
       "status": "current",
       "role": "project",
       "authoritativeFor": [
@@ -15,13 +15,13 @@
         "accepted-direction"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:08:31.135Z",
-        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
+        "at": "2026-12-16T17:46:43.554Z",
+        "reason": "Reviewed status-count and Git snapshot documentation against v9.0.1 implementation; the historical migration guide remains applicable."
       }
     },
     {
       "path": "README.md",
-      "fingerprint": "sha256:2f05d1b98536c7e2485c8239794647ac4862311abe73dd2fd931e877e57c1a35",
+      "fingerprint": "sha256:8e4df58aa924994c47e4288fd4f021621b011ec770864314ea8a6d270268698c",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
@@ -29,8 +29,8 @@
         "human-review-limits"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:13:31.987Z",
-        "reason": "Reviewed the v9 minimum Pi version and compatibility claims against package metadata and the Pi 1.10.0 verification."
+        "at": "2026-12-16T17:46:43.554Z",
+        "reason": "Reviewed status-count and Git snapshot documentation against v9.0.1 implementation; the historical migration guide remains applicable."
       },
       "updateFrom": [
         "docs/ARCHITECTURE.md",
@@ -39,15 +39,15 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "fingerprint": "sha256:93c16d4b177fb6a66d83eb2bcfb13bf73dbd8c2a71bf9278f0661570920e29d5",
+      "fingerprint": "sha256:a6fff82c2f9a8d1ba6a038291e625f0f7d81fd70d41a3978622d9e94cd9e3743",
       "status": "current",
       "role": "architecture",
       "authoritativeFor": [
         "implemented-architecture"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:08:31.135Z",
-        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
+        "at": "2026-12-16T17:46:43.554Z",
+        "reason": "Reviewed status-count and Git snapshot documentation against v9.0.1 implementation; the historical migration guide remains applicable."
       },
       "updateFrom": [
         "docs/configuration.md"
@@ -68,15 +68,15 @@
     },
     {
       "path": "docs/public-contract.md",
-      "fingerprint": "sha256:f9f541be6795661049fefecdbf13da41ccab5444e6e746abbbd13b5f3e177c0a",
+      "fingerprint": "sha256:bc3115d9673f497a677022c50b7ceb9dc95dea33265ac415ebf583e849721c83",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
         "compatibility"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:13:31.987Z",
-        "reason": "Reviewed the v9 minimum Pi version and compatibility claims against package metadata and the Pi 1.10.0 verification."
+        "at": "2026-12-16T17:46:43.554Z",
+        "reason": "Reviewed status-count and Git snapshot documentation against v9.0.1 implementation; the historical migration guide remains applicable."
       },
       "updateFrom": [
         "docs/configuration.md"
@@ -91,8 +91,8 @@
         "v7-to-v8-user-configuration-migration"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:15:08.352Z",
-        "reason": "Reviewed the v7-to-v8 configuration guide after the v9 Pi minimum changed; its historical migration instructions and v9 adapter note remain accurate."
+        "at": "2026-12-16T17:46:43.554Z",
+        "reason": "Reviewed status-count and Git snapshot documentation against v9.0.1 implementation; the historical migration guide remains applicable."
       },
       "updateFrom": [
         "docs/configuration.md",

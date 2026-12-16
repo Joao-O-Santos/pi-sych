@@ -2,6 +2,16 @@
 
 Notable user-facing changes to Pi Sych, in reverse version order.
 
+## 9.0.1
+
+- Fix status reporting when `SYNC.json` is missing or invalid: the
+  unchecked proposal count is unavailable, not zero. Structured status
+  returns `pendingPromotions: null` in that case; consumers should
+  handle null as well as a numeric count. This exceptional compatibility
+  change corrects a false zero that could conceal pending review. No
+  stored-state migration is needed.
+- Clarify Git snapshot exclusions and reviewed-content acknowledgement.
+
 ## 9.0.0
 
 - Breaking: require Pi 1.10.0 or newer; users of older Pi versions must

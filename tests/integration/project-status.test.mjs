@@ -94,6 +94,7 @@ test("status command reports mechanical state without semantic drift claims", as
 
 test("status command reports invalid manifests without crashing Pi", async (t) => {
 	for (const [name, sync, expected] of [
+		["missing SYNC", null, /SYNC\.json is unavailable/],
 		["malformed JSON", "{ not valid json", /SYNC\.json JSON is invalid/],
 		["missing confirmedAt", JSON.stringify({ version: 2, artifacts: [] }), /confirmedAt/],
 		[
@@ -111,10 +112,12 @@ test("status command reports invalid manifests without crashing Pi", async (t) =
 				join(root, "PROJECT.md"),
 				"# Project\n\n## Objective\nX\n## Current direction\nY\n## Definition of done\nZ\n## Previous action\nNone yet.\n## Immediate next step\nNone at present.\n",
 			);
-			await writeFile(join(root, "SYNC.json"), sync);
+			if (sync !== null) await writeFile(join(root, "SYNC.json"), sync);
+			await writeFile(join(root, "INBOX.md"), "- {project} Pending proposal\n");
 			const { event, stderr } = await invokeStatus(root, agentDir);
 			assert.equal(stderr, "");
 			assert.match(event.message, /State unavailable:/);
 			assert.match(event.message, expected);
+			assert.match(event.message, /Pending proposal count unavailable; inbox not checked/);
 		});
 });

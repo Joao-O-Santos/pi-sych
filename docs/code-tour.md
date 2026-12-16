@@ -73,7 +73,9 @@ timeout, spawn failure, a signal exit, a non-zero exit, and an explicit
 aborted settlement take precedence over a result file; none is a
 successful result. A valid report recovered after failure can be
 returned separately as provisional `interruptedReport`, and observed
-project changes are reported without rolling them back.
+project changes are reported without rolling them back. Successful Git
+enumeration excludes ignored untracked files; filesystem fallback or
+non-Git roots can include them.
 
 Optional `workerInstructions` applies only to its dispatch. The engine
 copies the configured worker agent directory into private temporary
@@ -95,9 +97,12 @@ retrieval.
 
 `project_status` is the mechanical view of project state. It reads
 `SYNC.json`, reports changed or missing tracked files and dependency
-impact, and can atomically acknowledge files that a human has reviewed.
-A hash change says only that content changed; the tool deliberately does
-not decide whether that change is correct or conceptually important.
+impact, and can atomically acknowledge reviewed files. Acknowledgement
+records reviewed content, not human acceptance or correctness. A hash
+change says only that content changed; the tool deliberately does not
+decide whether that change is correct or conceptually important. When
+SYNC is unavailable, the unchecked proposal count is also unavailable,
+not zero.
 
 ## Compaction and configuration
 

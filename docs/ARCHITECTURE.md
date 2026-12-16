@@ -120,17 +120,19 @@ Missing or invalid reports do not mask the interruption. Missing or
 false settlement flags do not establish success; process checks and
 result validation remain required. Before launch and after termination,
 Pi Sych snapshots project files and reports reported, observed, and
-unexpected changed paths independently of worker success. Observation
-does not undo changes. Temporary runtime/session state is removed after
-every outcome. Signal exits retain their terminating signal in the
-failure diagnostic. Git snapshot fallback covers file enumeration, not
-file-hashing errors; observation failures remain explicit instead of
-switching snapshot scope. On POSIX, workers have their own process
-group. Timeout or cancellation starts graceful group termination, with
-ten seconds before forced cleanup. A normally exited worker also gets
-ten seconds to drain inherited output pipes, without being reclassified
-as timed out. Windows signals the direct child; pipe cleanup still
-prevents descendants from holding dispatch open.
+unexpected changed paths independently of worker success. Successful Git
+enumeration excludes ignored untracked files; filesystem fallback or
+non-Git roots can include them. Observation does not undo changes.
+Temporary runtime/session state is removed after every outcome. Signal
+exits retain their terminating signal in the failure diagnostic. Git
+snapshot fallback covers file enumeration, not file-hashing errors;
+observation failures remain explicit instead of switching snapshot
+scope. On POSIX, workers have their own process group. Timeout or
+cancellation starts graceful group termination, with ten seconds before
+forced cleanup. A normally exited worker also gets ten seconds to drain
+inherited output pipes, without being reclassified as timed out. Windows
+signals the direct child; pipe cleanup still prevents descendants from
+holding dispatch open.
 
 ## Project state
 
@@ -138,11 +140,13 @@ prevents descendants from holding dispatch open.
 `project_status` reports missing files, changed hashes, persisted
 status, project-brief problems, and dependency impact. A changed hash
 proves only changed content. Acknowledgement records reviewed state, not
-correctness or semantic authority. Acknowledgement holds an exclusive
-`SYNC.json.lock` across its read--modify--write transaction. Concurrent
-calls fail explicitly and can be retried; a lock left by a crash must be
-removed only after confirming no acknowledgement is running. This
-coordinates Pi Sych acknowledgements, not arbitrary external editors.
+correctness or semantic authority. If SYNC is unavailable, status
+reports the unchecked pending-proposal count as unavailable, not zero.
+Acknowledgement holds an exclusive `SYNC.json.lock` across its
+read--modify--write transaction. Concurrent calls fail explicitly and
+can be retried; a lock left by a crash must be removed only after
+confirming no acknowledgement is running. This coordinates Pi Sych
+acknowledgements, not arbitrary external editors.
 
 ## Configuration and compaction
 
