@@ -11,6 +11,10 @@
 - `make site` passed. After updating the locked transitive `ws` version,
   a clean `npm ci --ignore-scripts`, a second `make verify`, and
   `npm audit --omit=dev` passed with no reported vulnerabilities.
+- The v9 minimum is Pi 1.10.0. With the local coding-agent dependency
+  and Pi CLI both at 1.10.0, `make verify` passed (263 tests), as did
+  `make site` and `npm audit --omit=dev`. This conservative floor is not
+  evidence that every earlier Pi version is incompatible.
 - Independent review identified a leftover extension flag and a v8
   migration-guide ambiguity; both were corrected. No live-model test of
   the shortened reminder or live Plannotator integration was performed.

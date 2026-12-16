@@ -7,6 +7,7 @@ import test from "node:test";
 import { promisify } from "node:util";
 import piSychWorker from "../../.test-build/worker/index.js";
 import { bootstrapWorkerAgentDir } from "../../scripts/bootstrap-worker-agent-dir.mjs";
+import { withoutNoModelsWarning } from "./pi-stderr.mjs";
 
 const run = promisify(execFile);
 const PUBLIC_PROMPT_COMMANDS = [
@@ -92,11 +93,7 @@ function getCommands(args, env, cwd = process.cwd()) {
 		child.once("error", reject);
 		child.once("close", () => {
 			clearTimeout(timeout);
-			// Pi 1.10 warns when an intentionally isolated agent directory has no models.
-			stderr = stderr.replace(
-				/^Warning: No models available\. Use \/login to log into a provider via OAuth or API key\. See:\n  [^\n]*\/docs\/providers\.md\n  [^\n]*\/docs\/models\.md\n/m,
-				"",
-			);
+			stderr = withoutNoModelsWarning(stderr);
 			if (commands) resolvePromise({ commands, stderr });
 			else reject(new Error(`Pi RPC closed without get_commands\n${stderr}`));
 		});
@@ -188,8 +185,10 @@ test("package metadata keeps attribution and release version consistent", async 
 	assert.equal((await stat("docs/attribution.md")).isFile(), true);
 	assert.equal(manifest.version, lockfile.version);
 	assert.equal(lockfile.packages[""].version, manifest.version);
-	assert.equal(manifest.peerDependencies["@earendil-works/pi-coding-agent"], ">=0.99.2");
+	assert.equal(manifest.peerDependencies["@earendil-works/pi-coding-agent"], ">=1.10.0");
+	assert.equal(manifest.devDependencies["@earendil-works/pi-coding-agent"], ">=1.10.0");
 	assert.deepEqual(lockfile.packages[""].peerDependencies, manifest.peerDependencies);
+	assert.deepEqual(lockfile.packages[""].devDependencies, manifest.devDependencies);
 	assert.deepEqual(manifest.pi.extensions, ["./extensions/workbench/index.ts"]);
 	assert.deepEqual(manifest.pi.skills, ["./skills"]);
 	assert.deepEqual(manifest.pi.prompts, ["./prompts"]);

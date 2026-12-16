@@ -4,6 +4,8 @@ Notable user-facing changes to Pi Sych, in reverse version order.
 
 ## 9.0.0
 
+- Breaking: require Pi 1.10.0 or newer; users of older Pi versions must
+  upgrade. The previous minimum is not supported for v9.
 - Breaking: remove the Plannotator adapter, its bundled commands and
   dependencies, and automatic project-local feedback sidecars. Install
   Plannotator independently for its review interfaces and Inbox;

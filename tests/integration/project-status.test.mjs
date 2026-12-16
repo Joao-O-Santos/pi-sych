@@ -6,6 +6,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 
 import { fingerprintFile } from "../../.test-build/workbench/src/project-status.js";
+import { withoutNoModelsWarning } from "./pi-stderr.mjs";
 
 function invokeStatus(cwd, agentDir) {
 	return new Promise((resolvePromise, reject) => {
@@ -51,7 +52,7 @@ function invokeStatus(cwd, agentDir) {
 				if (event.type === "extension_ui_request" && event.method === "notify") {
 					clearTimeout(timeout);
 					child.kill("SIGTERM");
-					resolvePromise({ event, stderr });
+					resolvePromise({ event, stderr: withoutNoModelsWarning(stderr) });
 					return;
 				}
 			}

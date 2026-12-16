@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "confirmedAt": "2026-12-16T14:08:31.135Z",
+  "confirmedAt": "2026-12-16T14:15:08.352Z",
   "artifacts": [
     {
       "path": "PROJECT.md",
@@ -21,7 +21,7 @@
     },
     {
       "path": "README.md",
-      "fingerprint": "sha256:ad36cd9f71b39cc7d68d7a057377c6a16dc9978feb97a8cff44e13aa195ec4a2",
+      "fingerprint": "sha256:2f05d1b98536c7e2485c8239794647ac4862311abe73dd2fd931e877e57c1a35",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
@@ -29,8 +29,8 @@
         "human-review-limits"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:08:31.135Z",
-        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
+        "at": "2026-12-16T14:13:31.987Z",
+        "reason": "Reviewed the v9 minimum Pi version and compatibility claims against package metadata and the Pi 1.10.0 verification."
       },
       "updateFrom": [
         "docs/ARCHITECTURE.md",
@@ -68,15 +68,15 @@
     },
     {
       "path": "docs/public-contract.md",
-      "fingerprint": "sha256:ab5a28ca7bc9cd3918810b2044f49f97f4e5de2a3208c7f011235e97ff2a8eb7",
+      "fingerprint": "sha256:f9f541be6795661049fefecdbf13da41ccab5444e6e746abbbd13b5f3e177c0a",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
         "compatibility"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:08:31.135Z",
-        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
+        "at": "2026-12-16T14:13:31.987Z",
+        "reason": "Reviewed the v9 minimum Pi version and compatibility claims against package metadata and the Pi 1.10.0 verification."
       },
       "updateFrom": [
         "docs/configuration.md"
@@ -91,8 +91,8 @@
         "v7-to-v8-user-configuration-migration"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T14:08:31.135Z",
-        "reason": "Reviewed the v9 removal, migration and documentation against the implementation and verification; acknowledgement records reviewed content, not correctness or approval."
+        "at": "2026-12-16T14:15:08.352Z",
+        "reason": "Reviewed the v7-to-v8 configuration guide after the v9 Pi minimum changed; its historical migration instructions and v9 adapter note remain accurate."
       },
       "updateFrom": [
         "docs/configuration.md",
