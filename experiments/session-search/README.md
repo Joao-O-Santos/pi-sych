@@ -8,6 +8,37 @@ removed and tool-call identifiers replaced consistently. It uses an isolated
 `/tmp` workspace and contains no credentials. `agent-interaction.jsonl` is a
 reduced fictional exchange; `fictional.jsonl` is a synthetic branch/edit test.
 
+## Raw history recall
+
+```sh
+node experiments/session-search/history.mjs FILE QUERY [--after ISO] [--before ISO] [--role user|assistant] [--limit 1-20] [--context 0-3]
+```
+
+This separate Node-only CLI reads exactly the explicitly supplied regular local
+file (maximum 128 MiB), without finding sessions or assuming an active leaf. It
+searches original user/assistant text in all file branches, without applying
+context edits or reconstructing a tree. History can be stale, edited, or from
+another branch; neither a match nor its neighbours establish current authority.
+Corrections may occur later. No content is injected automatically.
+
+Queries are literal, using JavaScript Unicode case-insensitive matching; this
+is not identical to the strict search's lowercasing for all Unicode text. Date
+syntax follows the strict search below; `--after` is inclusive and `--before`
+exclusive. Default role is `user`,
+limit 5. Results are JSON lines, newest entry timestamp first (ties use later
+file position), each with entry ID, JSONL line number, timestamp, role, excerpt,
+truncation flags, and `before`/`after` arrays.
+`--context` selects up to 3 neighbouring text-bearing user/assistant messages
+on each side in file order, regardless of role, date or branch. Context starts
+at the beginning of each message and may overlap across matches. Tool calls,
+tool results, thinking, images and metadata are not displayed. Excerpts are
+limited to 300 UTF-16 units and terminal controls sanitized; the output can
+still contain sensitive conversation text. Errors do not echo paths or input.
+Malformed JSON or invalid search-relevant messages fail the whole search.
+For a query beginning `--`, put options first and use `-- FILE QUERY`.
+
+## Strict branch-aware search
+
 ```sh
 node experiments/session-search/search.mjs FILE QUERY --leaf ENTRY_ID [--after ISO] [--before ISO] [--role user|assistant] [--limit 1-20]
 ```
@@ -48,6 +79,6 @@ These are not equivalent operations or a general benchmark: `rg` does not
 parse the tree, timestamps, or context edits.
 
 This remains an experiment, not a registered tool, installed command, packaged
-resource, or supervisor instruction. The caller must obtain and verify the
-relevant leaf ID; a file's final entry is not guaranteed to be the active leaf.
+resource, or supervisor instruction. The strict search requires a verified leaf
+ID; a file's final entry is not guaranteed to be the active leaf.
 No broad history search or automatic context injection is enabled.
