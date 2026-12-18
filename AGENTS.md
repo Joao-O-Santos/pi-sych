@@ -49,6 +49,11 @@ file states only what is repository-specific about them.
 
 ## Verification
 
+- Prefer realistic test fixtures, including actual conversations, paths,
+  prompts, tool calls, and output when useful. Check for and remove
+  secrets before committing; keep useful context rather than stripping
+  it by default.
+
 For substantive behavior changes, use independent test design and
 read-only review when proportionate. Run repository-native formatter,
 type checker, tests, packaging, production audit, source-budget, and
