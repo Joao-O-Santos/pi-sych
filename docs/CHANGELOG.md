@@ -2,6 +2,18 @@
 
 Notable user-facing changes to Pi Sych, in reverse version order.
 
+## 9.1.0
+
+- Minor release: add optional, read-only Pi session-history recall to
+  the project skill. It searches an explicitly selected local session by
+  literal text and date, with bounded excerpts and optional neighbouring
+  messages. No configuration or stored-state migration is required.
+- History is evidence, not current authority: raw results can include
+  superseded text, edited-away content, or other branches. The search is
+  on demand and does not inject history automatically.
+- Encourage realistic Pi Sych test fixtures, including actual
+  conversations and tool output when useful, with secrets removed.
+
 ## 9.0.1
 
 - Fix status reporting when `SYNC.json` is missing or invalid: the

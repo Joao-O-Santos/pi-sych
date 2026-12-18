@@ -16,9 +16,10 @@ node /path/to/skills/project/modules/session-history/search.mjs "$PI_SESSION_FIL
 Replace the example path with the actual skill location. The command accepts an
 explicit local session file and a nonempty literal query, and optionally
 `--after ISO`, `--before ISO`, `--role user|assistant`, `--limit 1-20` and
-`--context 0-3`. Dates must include a timezone, e.g.
-`2026-01-01T00:00:00Z`; after is inclusive and before exclusive. Narrow by
-phrase and date first, and expand only as needed. For a query beginning `--`,
+`--context 0-3`. The default role is `user`, limit is 5, and context is 0;
+search separately with `--role assistant` when assistant messages matter. Dates
+must include a timezone, e.g. `2026-01-01T00:00:00Z`; after is inclusive and
+before exclusive. Narrow by phrase and date first, and expand only as needed. For a query beginning `--`,
 put all options first, followed by `-- FILE QUERY`.
 
 The local read-only search returns recent matches, timestamps, entry IDs and

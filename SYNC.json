@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "confirmedAt": "2026-12-18T14:12:44.995Z",
+  "confirmedAt": "2026-12-18T15:41:27.104Z",
   "artifacts": [
     {
       "path": "PROJECT.md",
@@ -21,7 +21,7 @@
     },
     {
       "path": "README.md",
-      "fingerprint": "sha256:8d339f7817abc85e60d45cf7b3043d707ef930d176e9255070546d1926fffe28",
+      "fingerprint": "sha256:a24447122714a1345b53e57f197ae5a37a97bdb38a5c9654aa5932af2a2a1e2a",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
@@ -29,8 +29,8 @@
         "human-review-limits"
       ],
       "acknowledgement": {
-        "at": "2026-12-18T14:12:44.995Z",
-        "reason": "Reviewed packaged session-history search, project-skill routing, privacy and raw-history limitations against the implementation and verification."
+        "at": "2026-12-18T15:41:27.104Z",
+        "reason": "Reviewed release-image references for the prepared 9.1.0 package against version metadata."
       },
       "updateFrom": [
         "docs/ARCHITECTURE.md",

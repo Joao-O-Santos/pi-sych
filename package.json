@@ -1,6 +1,6 @@
 {
   "name": "pi-sych",
-  "version": "9.0.1",
+  "version": "9.1.0",
   "description": "General project and artifact development workbench for Pi",
   "files": [
     "templates",
@@ -87,7 +87,7 @@
     "prompts": [
       "./prompts"
     ],
-    "image": "https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v9.0.1/docs/img/logo.png",
+    "image": "https://gitlab.com/Joao-O-Santos/pi-sych/-/raw/v9.1.0/docs/img/logo.png",
     "changelogPath": "./docs/CHANGELOG.md"
   }
 }
