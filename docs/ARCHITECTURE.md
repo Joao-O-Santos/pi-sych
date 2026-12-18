@@ -277,6 +277,13 @@ skills route the task, and routed methods/modules carry detail. Routes
 are ordinary Markdown links, not a workflow engine or prompt inheritance
 mechanism.
 
+The project skill includes a read-only Node script for bounded,
+on-demand search of one authorized Pi session. It searches raw
+user/assistant history, not the active branch or model context; results
+may contain superseded or edited-away content. The skill routes
+interpretation and privacy handling. It is not a registered tool,
+background index, or automatic context injection.
+
 `automation` is semantic guidance, not a new orchestration runtime. Five
 thin packaged review prompts select a lens and defer substantive
 procedure to the `review` skill. An optional user-maintained `STACK.md`

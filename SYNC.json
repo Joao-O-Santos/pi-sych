@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "confirmedAt": "2026-12-16T17:46:43.554Z",
+  "confirmedAt": "2026-12-18T14:12:44.995Z",
   "artifacts": [
     {
       "path": "PROJECT.md",
@@ -21,7 +21,7 @@
     },
     {
       "path": "README.md",
-      "fingerprint": "sha256:8e4df58aa924994c47e4288fd4f021621b011ec770864314ea8a6d270268698c",
+      "fingerprint": "sha256:8d339f7817abc85e60d45cf7b3043d707ef930d176e9255070546d1926fffe28",
       "status": "current",
       "role": "documentation",
       "authoritativeFor": [
@@ -29,8 +29,8 @@
         "human-review-limits"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T17:46:43.554Z",
-        "reason": "Reviewed status-count and Git snapshot documentation against v9.0.1 implementation; the historical migration guide remains applicable."
+        "at": "2026-12-18T14:12:44.995Z",
+        "reason": "Reviewed packaged session-history search, project-skill routing, privacy and raw-history limitations against the implementation and verification."
       },
       "updateFrom": [
         "docs/ARCHITECTURE.md",
@@ -39,15 +39,15 @@
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "fingerprint": "sha256:a6fff82c2f9a8d1ba6a038291e625f0f7d81fd70d41a3978622d9e94cd9e3743",
+      "fingerprint": "sha256:4025b6b2496e9b3c246bca39f650f7ba13b8c74cc9b5e655d9910c225b85d529",
       "status": "current",
       "role": "architecture",
       "authoritativeFor": [
         "implemented-architecture"
       ],
       "acknowledgement": {
-        "at": "2026-12-16T17:46:43.554Z",
-        "reason": "Reviewed status-count and Git snapshot documentation against v9.0.1 implementation; the historical migration guide remains applicable."
+        "at": "2026-12-18T14:12:44.995Z",
+        "reason": "Reviewed packaged session-history search, project-skill routing, privacy and raw-history limitations against the implementation and verification."
       },
       "updateFrom": [
         "docs/configuration.md"

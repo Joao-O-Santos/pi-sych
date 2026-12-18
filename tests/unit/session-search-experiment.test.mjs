@@ -177,7 +177,7 @@ test("excerpts are bounded and terminal controls sanitized", () => {
 	}
 });
 
-const historyScript = "experiments/session-search/history.mjs";
+const historyScript = "skills/project/modules/session-history/search.mjs";
 function history(path, query, ...args) {
 	return spawnSync(process.execPath, [historyScript, path, query, ...args], { encoding: "utf8" });
 }

@@ -1,16 +1,21 @@
 # Current verification evidence
 
-- The v9.0.1 patch returns an unavailable proposal count when SYNC is
-  unavailable instead of reporting an unchecked zero. Unit and integration
-  tests cover missing and malformed manifests, checked counts, and read
-  errors. Structured consumers must handle `pendingPromotions: null`.
-- An independent LLM review identified the compatibility consequence of
-  this correction and a Git snapshot fallback qualification; both are
-  recorded in the changelog and public documentation.
-- `make verify` passed: typecheck, formatting, source budget, 265 tests with
-  coverage gates, package dry run, and `git diff --check`. Biome reported
-  two warnings. `make site` and `npm audit --omit=dev` also passed; the audit
+- The project skill packages an on-demand Node search for authorized Pi
+  session history. It searches raw user/assistant text and bounded neighbours,
+  not active context; results may be superseded, edited away, or from another
+  branch. Date filters apply to matches, not neighbouring context.
+- Two independent workers designed black-box tests from the intended behaviour
+  without reading the implementation. A separate read-only LLM review found no
+  concrete actionable issues. Controlled fixtures and five local sessions
+  exercised recall and date boundaries; no existing conversations were added
+  to Git.
+- `make verify` passed: 292 tests, coverage gates, typecheck, formatting,
+  source budget, package dry run, and `git diff --check`; Biome reported two
+  existing warnings. `make site` and `npm audit --omit=dev` passed; the audit
   reported no vulnerabilities.
-- Pi 1.10.0 is the v9 minimum. No live-model test of completion
-  reassessment was performed. Plannotator is independently maintained;
-  its upstream plan-mode README is not modified by this patch.
+- A packed tarball ran the search on a controlled fixture. An isolated Pi run
+  advertised the packaged project skill's description and path. This checks
+  discovery, not whether an agent will choose the skill in a realistic task.
+- The v9.0.1 patch returns an unavailable proposal count when SYNC is
+  unavailable instead of reporting an unchecked zero; structured consumers
+  must handle `pendingPromotions: null`. Pi 1.10.0 is the v9 minimum.

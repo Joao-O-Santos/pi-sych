@@ -165,6 +165,12 @@ These files are not an invitation to document everything. They preserve
 the information another person or model would need to continue without
 reconstructing the project from chat history.
 
+For an occasional missing detail, the project skill can search an
+authorized Pi session locally with a bounded Node script. Results are
+historical evidence, not current authority: they may include superseded
+text or other branches. The project skill's session-history route
+contains usage and safeguards.
+
 ## Why separate contexts?
 
 A model can be influenced by everything in its current context window,

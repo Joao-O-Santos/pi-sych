@@ -1,6 +1,6 @@
 ---
 name: project
-description: Maintain explicit Pi Sych project state, decisions, dependencies, plans, and handoffs.
+description: Maintain project state, decisions, plans, and handoffs; retrieve bounded details from authorized Pi session history.
 ---
 
 # Project
@@ -26,6 +26,7 @@ work actually performed. Select the smallest applicable route.
 | new or recovered project | [bootstrap](modules/bootstrap/guidance.md) |
 | maintain evidence or move between state and deliverable | [artifacts](modules/artifacts/guidance.md) |
 | interpret project status | [status](modules/status/guidance.md) |
+| recover a specific detail from Pi session history | [session history](modules/session-history/guidance.md) |
 | meaningful disagreement | [reconcile](modules/reconcile/guidance.md) |
 | long or consequential plan | [plans](modules/plans/guidance.md) |
 | execution pattern or worker handoff | [delegation](modules/delegation/guidance.md) |

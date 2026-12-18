@@ -14,6 +14,7 @@ const modules = {
 		"pi-sych",
 		"retrospective",
 		"delegation",
+		"session-history",
 	],
 	write: [
 		"academic",

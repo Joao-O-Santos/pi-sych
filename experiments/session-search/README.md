@@ -11,7 +11,7 @@ reduced fictional exchange; `fictional.jsonl` is a synthetic branch/edit test.
 ## Raw history recall
 
 ```sh
-node experiments/session-search/history.mjs FILE QUERY [--after ISO] [--before ISO] [--role user|assistant] [--limit 1-20] [--context 0-3]
+node skills/project/modules/session-history/search.mjs FILE QUERY [--after ISO] [--before ISO] [--role user|assistant] [--limit 1-20] [--context 0-3]
 ```
 
 This separate Node-only CLI reads exactly the explicitly supplied regular local
@@ -78,7 +78,8 @@ Python raw-branch prototype, and 41 ms for this Node branch/edit-aware search.
 These are not equivalent operations or a general benchmark: `rg` does not
 parse the tree, timestamps, or context edits.
 
-This remains an experiment, not a registered tool, installed command, packaged
-resource, or supervisor instruction. The strict search requires a verified leaf
-ID; a file's final entry is not guaranteed to be the active leaf.
+The raw search is packaged with the project skill; the strict branch-aware
+search remains an experiment. Neither is a registered tool or installed command.
+The strict search requires a verified leaf ID; a file's final entry is not
+guaranteed to be the active leaf.
 No broad history search or automatic context injection is enabled.
