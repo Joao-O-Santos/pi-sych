@@ -1,0 +1,9 @@
+{"type":"session","version":3,"id":"fictional-session","timestamp":"2025-01-01T00:00:00Z","cwd":"/fictional"}
+{"type":"message","id":"u1","parentId":null,"timestamp":"2025-01-01T00:00:01Z","message":{"role":"user","content":"The violet kite is imaginary."}}
+{"type":"message","id":"a1","parentId":"u1","timestamp":"2025-01-01T00:00:02Z","message":{"role":"assistant","content":[{"type":"thinking","thinking":"fictional internal text"},{"type":"text","text":"I see a violet kite."}]}}
+{"type":"message","id":"u2","parentId":"a1","timestamp":"2025-01-01T01:00:00+01:00","message":{"role":"user","content":"A paper moon appears."}}
+{"type":"context_edit","id":"edit1","parentId":"u2","timestamp":"2025-01-01T00:00:03Z","targetId":"u1","replacement":{"content":"A golden lantern appears."}}
+{"type":"compaction","id":"compact","parentId":"edit1","timestamp":"2025-01-01T00:00:04Z","firstKeptEntryId":"u2","summary":"A fictional scene."}
+{"type":"context_edit","id":"edit2","parentId":"compact","timestamp":"2025-01-01T00:00:05Z","targetId":"a1","replacement":null}
+{"type":"message","id":"u3","parentId":"edit2","timestamp":"2025-01-01T00:00:06Z","message":{"role":"user","content":"The lantern glows."}}
+{"type":"message","id":"alt","parentId":"a1","timestamp":"2025-01-01T00:00:07Z","message":{"role":"user","content":"A silver comet passes."}}
